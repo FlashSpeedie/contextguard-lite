@@ -1,0 +1,7 @@
+@'
+test-private.txt
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
+'@ | Set-Content .gitignore

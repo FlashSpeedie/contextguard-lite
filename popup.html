@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContextGuard Lite</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">ContextGuard Lite</h1>
+      <span class="subtitle">Redact private data before using AI.</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="text">Text Scanner</button>
+      <button class="tab" data-tab="file">File Scanner</button>
+    </div>
+
+    <section id="tab-text" class="tab-content active">
+      <div class="field">
+        <label for="input-text">Paste text to scan</label>
+        <textarea id="input-text" rows="6" placeholder="Paste your text here..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="btn-scan" class="btn primary">Scan &amp; Redact</button>
+        <button id="btn-clear" class="btn secondary">Clear</button>
+      </div>
+
+      <div class="field">
+        <label for="output-text">Cleaned / redacted text</label>
+        <textarea id="output-text" rows="6" readonly placeholder="Redacted output will appear here..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="btn-copy" class="btn primary" disabled>Copy Clean Text</button>
+      </div>
+
+      <div id="score-card" class="score-card hidden">
+        <div class="score-row">
+          <span class="score-label">Privacy Risk Score</span>
+          <span id="risk-badge" class="badge"></span>
+        </div>
+        <div id="category-summary" class="category-summary"></div>
+      </div>
+
+      <p class="privacy-note">All scanning happens locally in your browser. No data is sent to a server.</p>
+    </section>
+
+    <section id="tab-file" class="tab-content">
+      <div class="field">
+        <label for="file-input">Choose a file to scan</label>
+        <input type="file" id="file-input" accept=".txt,.md,.csv,.json" />
+        <small class="hint">Supported: .txt, .md, .csv, .json</small>
+      </div>
+
+      <div id="file-status" class="file-status hidden"></div>
+
+      <div class="field">
+        <label for="file-output">Cleaned / redacted preview</label>
+        <textarea id="file-output" rows="6" readonly placeholder="Cleaned preview will appear here..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="btn-download" class="btn primary" disabled>Download Clean File</button>
+        <button id="btn-copy-file" class="btn primary" disabled>Copy Clean File Text</button>
+      </div>
+
+      <div id="file-counts" class="score-card hidden">
+        <div class="score-row">
+          <span class="score-label">Detected Items</span>
+        </div>
+        <div id="file-category-summary" class="category-summary"></div>
+      </div>
+
+      <p class="privacy-note">All scanning happens locally in your browser. No data is sent to a server.</p>
+    </section>
+  </div>
+
+  <script src="redactor.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
